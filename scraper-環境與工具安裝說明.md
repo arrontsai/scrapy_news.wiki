@@ -47,7 +47,6 @@ root > 最高權限<br>
 如果想要在vm裡面建一個測試爬蟲的環境，可以用pyenv建一個python虛擬環境<br>
 `sudo apt-get install python3-venv`<br>
 `python3 -m venv env`<br>
-`pip install -r requirements.txt`<br>
 安裝好後，開啟方式：<br>
 `source env/bin/activate`<br>
 關閉方式：<br>
