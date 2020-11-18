@@ -14,35 +14,6 @@
 `pip install docker-compose`<br>
 （好像還有個東西要裝，但我忘了）
 
-### 使用docker安裝redis
-`sudo docker run --name redis -p 6379:6379 -d redis:6.0.5`<br>
-目前最新版號為6.0.5，想直接下載最新：<br>
-`sudo docker run --name redis -p 6379:6379 -d redis:latest`<br>
-
-
-### 使用docker安裝mongoDB
-`sudo docker run --name mongo -v [放想要儲存data位置的路徑]:/data/db -p 27017:27017 -d mongo:3`
-
-### redis權限設定
-可以用`sudo docker ps`查看container ID<br>
-`docker exec -it [container ID] redis-cli`<br>
-`CONFIG SET requirepass "你的密碼"`<br>
-
-
-### mongoDB權限設定
-`docker exec -it [container ID] mongo`<br>
-mongo>`use admin`; #需要先進入admin資料庫<br>
-設定UserName以及password：<br>
-mongo>`db.createUser( { user: "UserName", pwd: "password", roles: [ { role: "userAdminAnyDatabase", db: "admin" } ] } );`<br><br>
-
-admin資料庫有幾個特殊的role：<br>
-readAnyDatabase > 讀取所有資料庫<br>
-readWriteAnyDatabase > 讀寫所有資料庫<br>
-userAdminAnyDatabase > 管理所有資料庫使用者<br>
-dbAdminAnyDatabase > 所有資料庫的管理者<br>
-root > 最高權限<br>
-
-
 ### pyenv建置
 如果想要在vm裡面建一個測試爬蟲的環境，可以用pyenv建一個python虛擬環境<br>
 `sudo apt-get install python3-venv`<br>
@@ -51,3 +22,9 @@ root > 最高權限<br>
 `source env/bin/activate`<br>
 關閉方式：<br>
 `deactivate`<br>
+
+### 測試環境會用到的container啟動並完成設定
+`sudo docker-compose -f docker-compose-dev.yaml`
+
+### 創建log file
+因為有使用scrapy log功能，所以需要在 info-scraper-master/scraper 創建資料夾：log
